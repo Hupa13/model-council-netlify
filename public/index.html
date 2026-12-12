@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Model Council: independent AI reviewers examine one work decision, then reconcile consensus, disagreement, risks, and next actions.">
+  <title>Model Council — the morning decision brief</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#brief">Skip to the brief</a>
+  <header class="masthead">
+    <div class="masthead-rule"><span id="today">Morning session</span><span>Work tools · Netlify Unwrapped</span></div>
+    <h1>Model<br><em>Council</em></h1>
+    <p class="standfirst">One decision. Several models. No groupthink. Paste the call your team is about to make; independent reviewers argue it out, and the chair tells you where they agree, where they do not, and what to do first.</p>
+    <ul class="seats" aria-label="Council seats">
+      <li><span class="seat-dot openai"></span>OpenAI</li>
+      <li><span class="seat-dot anthropic"></span>Anthropic Claude</li>
+      <li><span class="seat-dot gemini"></span>Google Gemini</li>
+      <li class="seats-note">via Netlify AI Gateway</li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="desk" aria-labelledby="desk-heading">
+      <div class="section-head"><span>01</span><h2 id="desk-heading">Put one item on the table</h2></div>
+      <form id="council-form" novalidate>
+        <fieldset>
+          <legend>What is it?</legend>
+          <div class="kinds" id="kinds">
+            <label><input type="radio" name="kind" value="decision" checked><span>Work decision</span></label>
+            <label><input type="radio" name="kind" value="pull_request"><span>Pull request</span></label>
+            <label><input type="radio" name="kind" value="blocker"><span>Blocker</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span>Title <small>optional</small></span>
+          <input id="title" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Ship the new checkout behind a flag?">
+        </label>
+
+        <label class="field">
+          <span>The brief <small id="counter">0 / 6,000</small></span>
+          <textarea id="brief" name="brief" rows="9" maxlength="6000" required
+            placeholder="What is being decided, what evidence do you have, what does delay cost, and what could go wrong? Reviewers can only judge what is on this page."></textarea>
+        </label>
+
+        <div class="samples" aria-label="Sample briefs">
+          <span>Try a sample:</span>
+          <button type="button" data-sample="decision">Feature flag</button>
+          <button type="button" data-sample="pull_request">Cache PR</button>
+          <button type="button" data-sample="blocker">Flaky deploys</button>
+        </div>
+
+        <div class="save-box">
+          <label class="save-toggle">
+            <input type="checkbox" id="save">
+            <span><strong>Save to the public decision log</strong>
+            <small>Stored in Netlify Database and visible to every visitor below. Never paste secrets, credentials, customer data, or personal information. Leave this off and nothing is stored.</small></span>
+          </label>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="convene" id="convene" type="submit">
+          <span id="convene-label">Convene the council</span><span aria-hidden="true">→</span>
+        </button>
+        <p class="fineprint">Reviewers run in parallel with fixed server-side prompts. If a model is unavailable, the session continues without it and says so.</p>
+      </form>
+    </section>
+
+    <section class="session" id="session" aria-labelledby="session-heading" hidden>
+      <div class="section-head"><span>02</span><h2 id="session-heading">The session</h2></div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="result"></div>
+    </section>
+
+    <section class="log" aria-labelledby="log-heading">
+      <div class="section-head"><span>03</span><h2 id="log-heading">Public decision log</h2>
+        <button type="button" id="refresh-log" class="ghost">Refresh</button></div>
+      <p class="log-note">Only sessions whose author opted in appear here, newest first, from Netlify Database. Open one to reread the full argument.</p>
+      <div id="log-status" class="status" role="status" aria-live="polite">Opening the log…</div>
+      <ol id="log-list" class="log-list"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Model Council</strong> is a demo work tool, not an authority. Models can be wrong together; the decision stays with your team.</p>
+    <p>Built on Netlify Functions, AI Gateway, and Database. No account, no tracking, no stored briefs unless you opt in.</p>
+  </footer>
+</body>
+</html>

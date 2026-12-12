@@ -1,0 +1,20 @@
+{
+  "description": "A morning work tool where multiple AI models independently review a team decision, then reconcile consensus, disagreement, risks, and next actions.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "model-council",
+  "private": true,
+  "scripts": {
+    "check": "node --check lib/core.mjs && node --check lib/providers.mjs && node --check lib/db.mjs && node --check lib/http.mjs && node --check netlify/functions/council.mjs && node --check netlify/functions/decisions.mjs && node --check public/app.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@google/genai": "^3.9.0",
+    "@netlify/database": "^2.0.4",
+    "openai": "^7.74.0"
+  }
+}
